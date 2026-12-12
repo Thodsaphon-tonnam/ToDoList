@@ -3,44 +3,45 @@ const dateEl = document.getElementById("date");
 const btn = document.getElementById("btn");
 const container = document.getElementById("container");
 
-let box, date, list, listItem, target
+
 
 
 
 function createNewBlock() {
 
-    date = document.createElement('h3');
+    const date = document.createElement('h3');
     date.setAttribute('class', 'h3Date')
     date.innerText = dateEl.value;
 
-
-
-    box = document.createElement('div');
+    const box = document.createElement('div');
     box.setAttribute('class', `box`);
     box.setAttribute('id', `${date.textContent}`);
     container.appendChild(box);
     box.appendChild(date);
 
-    list = document.createElement('ul');
+    const list = document.createElement('ul');
+    box.appendChild(list);
+    
 }
 
-function addItem(x) {
-    target = document.getElementById(`${x}`);
-    target.appendChild(list);
+function addItem(x, text) {
+    const target = document.getElementById(`${x}`);
+    const list = target.querySelector("ul");
 
-    listItem = document.createElement('li');
-    listItem.innerText = activityEl.value;
+    const listItem = document.createElement('li');
+    listItem.innerText = text;
     list.appendChild(listItem);
 }
 
 btn.addEventListener("click", () => {
-
-
-    if (document.getElementById(`${dateEl.value}`)) {
-        addItem(dateEl.value);
+    const text = activityEl.value;
+    if (text == "") {
+        alert("Please fill your activity!")
     } else {
-        createNewBlock();
-        addItem(dateEl.value);
+        if (!document.getElementById(`${dateEl.value}`)) {
+            createNewBlock();
+        }
+        addItem(dateEl.value, text);
     }
 
 })
